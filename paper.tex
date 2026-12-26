@@ -1,0 +1,970 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\Span}{span}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\V}{\mathcal V}
+\newcommand{\W}{\mathcal W}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\so}{\mathfrak{so}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Lin}{\mathcal L}
+\newcommand{\J}{\mathcal J}
+\newcommand{\qbinom}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{u}}
+\hypersetup{pdftitle={Sharp stability for the upper quantum Turan problem},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Sharp stability for the upper quantum Turán problem\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 27 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We prove Sahmoud's extremal conjecture for the upper quantum
+Turán problem in codimension \(q\ge2\) and classify the
+counterexamples in codimension one. For an operator system with
+no quantum \((n-q)\)-clique, a deficit of at most \(2q-2\)
+from the maximum dimension forces a compression of dimension
+at most three on a \((q+2)\)-plane, with exactly two exceptions
+up to unitary equivalence and zero padding in the orthogonal
+complement. They come from the imaginary skew-symmetric
+matrices of orders four and six. The deficit threshold is sharp.
+We also improve Sahmoud's annihilation bound by \(2q-2\)
+when \(q\ge2\) and the minimum rank is at least three.
+The proof combines a rigidity property of moving ranges
+with a Chern class obstruction obtained from a Gaussian
+matrix commutator.
+
+\section{Extremizers and the dimension deficit}
+
+An operator system \(\V\subseteq M_n(\C)\) is a complex
+linear subspace containing the identity and closed under
+adjoints. Write \(\V|_E\) for its compression to a subspace
+\(E\) of \(\C^n\). A \emph{quantum \(k\)-clique} is a
+\(k\)-plane \(E\) on which this compression is all of
+\(\End(E)\). Weaver \cite{Weaver} introduced the upper
+quantum Turán number \(T^\uparrow(n,k-1)\), the largest
+possible dimension in the absence of a quantum \(k\)-clique.
+
+Throughout, \(k=n-q\) with \(1\le q\le n-2\).
+Sahmoud \cite[Theorem 4]{Sah} proved that
+\begin{equation}\label{eq:max}
+     T^\uparrow(n,k-1)=n^2-q^2-4q-1 .
+\end{equation}
+Weaver's construction imposes a restriction on a
+\((q+2)\)-plane \(Q\). Choose a three-dimensional operator
+system on \(Q\) and take all matrices whose compression
+to \(Q\) belongs to that system. A \(k\)-plane meets \(Q\)
+in dimension at least two. On this intersection three
+directions cannot span all matrices. The dimension of the
+construction is \(n^2-(q+2)^2+3\), as in \eqref{eq:max}.
+
+In Section~5 of \cite{Sah}, Sahmoud conjectured that these
+are all the extremizers and asked for a stability theorem
+(Questions 1 and 3). The first exception is already visible
+in order four. A complex vector has a real and an imaginary
+part, and some nonzero real skew-symmetric matrix kills both
+when the ambient real dimension is four. Thus the orthogonal
+complement of the imaginary skew-symmetric matrices gives
+an extremizer for \(q=1\). No three-plane supports the whole
+six-dimensional space of these equations. We will show why
+this obstruction occurs only in two small codimensions
+in the stability range.
+
+Write \(V=\V_{\rm sa}\) for the real space of Hermitian
+members of \(\V\), and
+\[
+ W=\{H\in\Herm(\C^n):\tr(HA)=0\text{ for every } A\in V\}.
+\]
+Then \(W\) is traceless and \(\dim_{\R} W=n^2-\dim_{\C}\V\).
+An operator is \emph{supported on} \(Q\) if it vanishes
+on \(Q^\perp\) and takes values in \(Q\).
+For \(d\le n\), write \(i\so(d,\R)\oplus0\) for the space
+of \(i\) times the real skew-symmetric matrices on the first
+\(d\) coordinates, extended by zero elsewhere.
+
+\begin{theorem}\label{thm:main}
+Suppose that \(\V\) has no quantum \((n-q)\)-clique and set
+\[
+       s=n^2-q^2-4q-1-\dim_{\C}\V .
+\]
+If \(s\le2q-2\), exactly one of the following holds.
+\begin{enumerate}
+ \item There is a \((q+2)\)-plane \(Q\) with
+       \(\dim_{\C}\V|_Q\le3\). Equivalently, \(\V\) is a
+       codimension \(s\) subspace of a Weaver extremizer.
+ \item \(q\in\{1,2\}\), \(s=2q-2\), \(n\ge2q+2\), and
+       \(W\) is unitarily equivalent to
+       \(i\so(2q+2,\R)\oplus0\).
+\end{enumerate}
+Both exceptional families occur. For every \(q\ge2\)
+and \(n\ge q+3\), the conclusion fails at \(s=2q-1\).
+\end{theorem}
+
+At the maximum, the only extra family is therefore the one
+in order four with arbitrary zero padding of its equations.
+The order six family first occurs two dimensions below
+the maximum for \(q=2\). In the first alternative the
+operator system contains all but at most \(s\) dimensions
+of the space of matrices whose compression to \(Q\)
+is scalar. This answers the stability question in terms
+of the subspace used in \cite{Sah}.
+
+Sadhu \cite[Theorem 3.1]{Sadhu} proved that every system
+without a \(k\)-clique has a compression to codimension
+\(2b\) of dimension at most \((k-b)^2-1\) for some
+\(0\le b<k\). This gives the reduction of quantum Ramsey
+numbers to lower quantum Turán numbers in \cite{Sadhu}.
+Near the upper Turán threshold we can specify the
+compression dimension three together with codimension
+\(k-2\), subject to the two exceptions above.
+An example in \cite[Proposition 3.3]{Sadhu} supplies
+the sharpness construction in Theorem~\ref{thm:main}.
+
+Our proof starts with Sahmoud's variations of a Hermitian
+matrix annihilating a prescribed plane. The dimension
+estimate in \cite{Sah} counts a first derivative and
+a projected second derivative. We examine the remaining
+blocks of the second derivative. A complex antilinear
+term in the velocity of the range costs at least \(2q-2\)
+further dimensions. At equality we vary a second family
+of matrices in the orthogonal complement. This rules out
+all but the two exceptional spaces.
+
+The proof also yields a stronger bound in the presence
+of a minimum rank restriction. Write \(\operatorname{Ann}_q\)
+for the following property of a real space of Hermitian
+matrices \(W\). For each complex \(q\)-plane \(K\)
+there exists a nonzero \(H\in W\) with \(HK=0\).
+For the space \(W\) above, this says precisely that
+there is no quantum \((n-q)\)-clique. Indeed the Hermitian
+operators supported on \(K^\perp\) and belonging to \(W\)
+are the orthogonal complement of \(V|_{K^\perp}\).
+
+\begin{theorem}\label{thm:rank}
+Let \(W\subseteq\Herm(\C^n)\) have \(\operatorname{Ann}_q\)
+with \(q\ge2\). If every nonzero member has rank at least
+\(r\ge3\), then
+\[
+                  \dim_{\R} W\ge q^2+2qr+1+(2q-2).
+\]
+\end{theorem}
+
+This improves \cite[Theorem 16]{Sah} and gives a negative
+answer to the sharpness question for every \(q\ge2\)
+and \(r\ge3\) in \cite[Question 4]{Sah}. The exact optimum
+under these extra rank conditions is left open. In the
+last section we prove symmetric and Hermitian versions
+with an explicit field size condition in the finite case,
+and the arbitrary-field
+bound for general matrix spaces asked for in Questions 2
+and 5 of \cite{Sah}.
+
+
+\section{Local coordinates for annihilating matrices}\label{sec:local}
+
+All dimensions of spaces of Hermitian matrices and all
+derivatives below are over \(\R\). We use \(^*\) for adjoint,
+\({}^{\mathsf T}\) for transpose and a bar for entrywise
+conjugation. Changes of basis for a space of Hermitian
+matrices act by congruence \(H\mapsto C H C^*\).
+They preserve the rank of every member and send its
+range to the image of that range under \(C\).
+
+\begin{lemma}\label{lem:section}
+If \(W\) has \(\operatorname{Ann}_q\), then for some rank
+\(r\) attained by a nonzero member there are orthogonal
+coordinates
+\[
+                  \C^n=R\oplus K\oplus P,
+         \qquad \dim_{\C} R=r,\quad \dim_{\C} K=q ,
+\]
+and a smooth family in \(W\) of the form
+\begin{equation}\label{eq:section}
+ H(X)=
+     \begin{bmatrix} I\\Y(X)\end{bmatrix}
+      G(X)\begin{bmatrix} I\\Y(X)\end{bmatrix}^*,
+ \qquad
+ Y(X)=\begin{bmatrix}X\\F(X)\end{bmatrix},
+ \qquad F(0)=0 .
+\end{equation}
+Here \(X\) ranges over a neighborhood of zero in
+\(\Hom_{\C}(R,K)\), and the \(G(X)\) are nonsingular
+Hermitian matrices of order \(r\).
+\end{lemma}
+
+\begin{proof}
+On a coordinate chart of the Grassmannian of \(q\)-planes
+choose an open subset where the linear system \(HK'=0\)
+on \(W\) has maximal rank. A nonzero smooth solution
+\(H(K')\) is obtained locally by solving for pivot
+coordinates with free coordinates fixed. Restrict further
+to the open set on which its matrix rank is maximal.
+This rank \(r\) is positive. At a base point \(K\) let
+\(R=\im H(K)\) and \(P=(R\oplus K)^\perp\).
+
+The ranges of nearby solutions are graphs over \(R\)
+since a fixed independent set of \(r\) columns varies
+smoothly. In fact, prescribing their \(K\) coordinates
+is particularly simple. Take \(K'\) to be the range of
+\(v\mapsto(-X^*v,v,0)\) for \(v\in K\). Orthogonality
+of the range of \(H(K')\) to \(K'\) forces the graph's
+\(K\) component to be \(X\). Hermiticity gives
+\eqref{eq:section} with \(G(X)\) the top diagonal block.
+\end{proof}
+
+We will use the same description at every nearby point
+of this family. The ranges form a smooth family with
+tangent dimension \(2qr\). At a nearby range \(R'\)
+the projection of its tangent maps onto an appropriate
+\(q\)-plane in \((R')^\perp\) is an isomorphism, by
+openness of this condition at \(R\). The inverse function
+theorem therefore gives the same local graph description
+with a new base point. This observation applies also
+after a fixed congruence or a restriction to a smaller
+support, provided the projection of the tangent maps
+onto a \(q\)-plane is still an isomorphism.
+
+Put \(G=G(0)\), \(L=dF_0\), and
+\[
+                  Z(X)=\begin{bmatrix}X\\L(X)\end{bmatrix}.
+\]
+Let \(W_L\) be the compression of \(W\) to \(R^\perp\).
+The first derivatives in \eqref{eq:section} have zero
+\(R^\perp\) diagonal block and lower-left blocks \(Z(X)G\).
+They give \(2qr\) independent elements of the kernel
+of compression, independent also of \(H(0)\).
+Furthermore
+\begin{equation}\label{eq:projection}
+             Z(X)G Z(X)^*\in W_L
+\end{equation}
+by taking half the second derivative along \(tX\).
+The \(K\) blocks \(XGX^*\) span \(\Herm(K)\), as is seen
+by taking \(X=xw^*\) with \(w^*Gw\ne0\).
+Consequently
+\begin{equation}\label{eq:count}
+  \dim W\ge 2qr+1+\dim W_L\ge 2qr+1+q^2 .
+\end{equation}
+This is the count of \cite[Section 3.3]{Sah}.
+In particular a traceless \(W\) has \(r\ge2\), which
+recovers the upper estimate in \eqref{eq:max}.
+
+\section{The tangent map at small deficit}\label{sec:rigid}
+
+Set
+\[
+                       d=\dim W-q^2-2qr-1 .
+\]
+The kernel of \(W_L\to\Herm(K)\) has dimension at most
+\(d\) by \eqref{eq:count}.
+
+\begin{lemma}\label{lem:tangent}
+Suppose \(d\le 2q-2\).
+The complex-linear part of \(L\) is \(X\mapsto AX\)
+for some \(A:K\to P\). If \(d<2q-2\), the antilinear
+part vanishes. When \(r=2\) and \(G\) is indefinite, in coordinates where
+\(G=\operatorname{diag}(1,-1)\), the full map is
+\begin{equation}\label{eq:anti}
+       L([x,y])=A[x,y]+B[\bar y,\bar x] .
+\end{equation}
+For \(b=\rank B\) one has
+\begin{equation}\label{eq:cost}
+           d\ge 2\left(\binom q2-\binom{q-b}2\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+After changing the sign of the section if necessary, take
+\(w,w'\) with \(w^*Gw=(w')^*G w'=1\).
+Subtract the matrices in \eqref{eq:projection} for
+\(X=xw^*\) and \(X'=x(w')^*\). The \(K\) blocks cancel,
+while the \(K,P\) block is \(x v(x)^*\) with
+\[
+       v(x)=L(xw^*)G w-L(x(w')^*)G w' .
+\]
+If a coordinate \(v_j\) were a
+nonzero real-linear form, the map
+\(x\mapsto x\overline{v_j(x)}\) would have real derivative
+of rank at least \(2q-1\) at a point with \(v_j(x)\ne0\).
+Indeed a kernel vector must lie in \(\C x\), and the
+radial derivative is nonzero. This contradicts the bound
+on the kernel of compression to \(K\). Hence
+\(L(xw^*)G w\) is independent of \(w\) on the indicated
+level set. Replacing \(x\) by \(ix\) separates the
+complex-linear and antilinear parts of \(L\).
+
+For one output row of \(L\), consider the contribution
+of one input row \(u\). Write it as \(uM+\bar u N\).
+The quantities
+\[
+            w^*MGw,\qquad w^{\mathsf T}NGw
+\]
+are both constant when \(w^*Gw=1\). The second constant
+vanishes by replacing \(w\) by \(iw\). By homogeneity
+and the polynomial identity principle these facts give
+\(w^*MGw=c\,w^*Gw\) and \(w^{\mathsf T}NGw=0\)
+for every \(w\), since they hold on the open positive
+cone of \(G\). Thus \(M=cI\) and \(NG\) is skew-symmetric.
+These statements give the asserted
+form of the linear part and \eqref{eq:anti} in order two.
+
+In the \(K,P\) block of \eqref{eq:projection}, subtract
+the value at \(iX\) from that at \(X\). The \(K\)
+diagonal blocks cancel. The remaining cross block is
+twice the contribution of the antilinear part.
+For a given output row of that part its contribution
+as a column is of the form
+\[
+                      \sum_j X\Omega_j X^{\mathsf T} e_j ,
+\]
+where each \(\Omega_j=GN_j^*\) is skew-symmetric and
+\(N_j\) is the coefficient from input row \(j\).
+If some \(\Omega_j\ne0\), choose a pair of its indices
+on which it is nonzero and take \(X\) supported on these
+two columns. The displayed expressions become
+\((xy^{\mathsf T}-yx^{\mathsf T})v\) for a fixed
+\(v\ne0\), with \(x,y\in\C^q\) arbitrary. Their real
+span has dimension \(2q-2\), since the complex skew
+matrices applied to \(v\) fill the hyperplane
+\(v^{\mathsf T}z=0\). This proves the strict case.
+
+In order two the cross blocks obtained in this way
+are twice \((xy^{\mathsf T}-yx^{\mathsf T})B^*\).
+Skew matrices killing \(\im B^*\) form a complex space
+of dimension \(\binom{q-b}2\) by a change of basis in
+the alternating form. This proves \eqref{eq:cost}.
+\end{proof}
+
+\begin{lemma}\label{lem:fixed}
+Suppose \(r\ge2\). If at each nearby point the tangent map has the form
+\(U\mapsto A U\) in the local coordinates of
+Lemma~\ref{lem:section}, some fixed \((q+r)\)-plane
+supports at least \(q^2+2qr+1\) independent members of
+\(W\). In particular this holds if \(d<2q-2\).
+\end{lemma}
+
+\begin{proof}
+The tangent space at a moving range \(R'\), viewed as
+a subspace of \(\Hom_{\C}(R',\C^n/R')\), consists by
+hypothesis of all maps into a fixed \(q\)-plane of that
+quotient. To express this in our original coordinates,
+let \(J_X:R\to R'\) denote the graph isomorphism
+\(v\mapsto(v,Xv,F(X)v)\), and let \(\pi_X\) be the
+quotient map onto \(\C^n/R'\). A tangent vector is
+\[
+             \pi_X\begin{bmatrix}0\\ U\\dF_X(U)\end{bmatrix}
+                    J_X^{-1}.
+\]
+The restriction of \(\pi_X\) to \(K\oplus P\) is an
+isomorphism, so changing these coordinates only composes
+the tangent maps with fixed invertible complex maps on
+the left and right. Thus their images in \(K\oplus P\)
+lie in a common \(q\)-plane projecting onto \(K\).
+It follows that \(dF_X(U)=A_X U\) for a smoothly varying
+\(A_X\).
+
+Equality of the mixed real derivatives gives
+\[
+               (dA_X(V))U=(dA_X(U))V .
+\]
+If \(U,V\) are supported on two distinct columns, the
+two sides must separately vanish. Since \(r\ge2\),
+we may fix any single column of \(V\) and vary a different
+column of \(U\) freely. Thus \(dA_X=0\).
+On shrinking to a ball, \(F(X)=A_0 X\).
+All matrices of the family are supported on the sum of
+\(R\) and the graph of \(A_0\). The same is true of
+their derivatives, which give the required number by
+\eqref{eq:count}.
+\end{proof}
+
+\section{The two possible defects at the boundary}\label{sec:boundary}
+
+We return to the hypotheses of Theorem~\ref{thm:main}.
+The rank \(r\) in Lemma~\ref{lem:section} equals two
+since \(r\ge3\) would give \(s\ge2q\) by \eqref{eq:count}.
+Thus \(d=s\), and \(G\) is indefinite.
+If the antilinear part vanishes at every nearby point,
+Lemma~\ref{lem:fixed} gives a \((q+2)\)-plane supporting
+at least \(q^2+4q+1\) equations. This gives
+\(\dim_{\C}\V|_Q\le3\).
+
+Otherwise base the coordinates at a point with nonzero
+antilinear part. Normalize \(G=\operatorname{diag}(1,-1)\).
+In \eqref{eq:anti} subtract \(AX\) by a shear of \(K\oplus P\)
+and reduce \(B\) by changes of bases in \(K,P\) to the map
+carrying the first \(b\) coordinates identically onto
+the first \(b\) coordinates of \(P\) and killing the rest.
+Here \(1\le b\le q\). By \eqref{eq:cost},
+\[
+                2q-2\ge s\ge b(2q-b-1)\ge2q-2 .
+\]
+Thus \(s=2q-2\) and either \(b=1\), or \(q=b=2\).
+All dimensions in the count of the kernel of compression
+to \(K\) are attained. In particular \(W_L\) is exactly
+the span of
+\begin{equation}\label{eq:blocks}
+ \begin{bmatrix}
+    D & (xy^{\mathsf T}-yx^{\mathsf T})B^*\\
+    B(\bar yx^*-\bar xy^*) & -B\bar D B^*
+ \end{bmatrix},\qquad D=xx^*-yy^* .
+\end{equation}
+The sign change \(y\mapsto-y\) separates the diagonal
+blocks from the cross blocks. The values of \(H\) and
+their first and second derivatives at the base point
+already span \(W\), whose dimension is \(q^2+6q-1\).
+
+We can now discard all coordinates outside
+\(R\oplus K\oplus\im B\).
+Indeed, for \(q\ge2\) take \(X\) of column rank two.
+The range of \(Y(X)G(X)Y(X)^*\) is \(\im Y(X)\),
+so \eqref{eq:blocks} puts it inside \(K\oplus\im B\).
+For \(q=1\) the lower block is a multiple of a fixed
+matrix of rank two, and it is nonzero on a nonempty
+open set arbitrarily close to zero, by
+\eqref{eq:projection}. The same argument applies there.
+In both cases we have an open set on which the family is
+supported on the indicated subspace. Its derivatives still
+span \(W\) at points sufficiently close to zero, by
+independence of a fixed list at zero. Hence the whole space
+has this support. We work in order \(q+2+b\) below.
+
+\subsection{A second variation in the orthogonal complement}
+
+\begin{lemma}\label{lem:b1}
+The case \(b=1\) is impossible for \(q\ge2\).
+\end{lemma}
+
+\begin{proof}
+In order \(q+3\), let \(\U\) be the Hermitian orthogonal
+complement of the reduced, transformed \(W\). Its dimension is
+\[
+                     (q+3)^2-(q^2+6q-1)=9 .
+\]
+For a nearby range \(R(X)\) put
+\(\U_0(X)=\{C\in\U:C R(X)=0\}\).
+At \(X=0\), taking the orthogonal complement of
+\eqref{eq:blocks} in \(\Herm(R^\perp)\) shows that
+\(\U_0(0)\) is a three-dimensional space supported on
+the plane \(E\) spanned by the first vector of \(K\)
+and the final coordinate. On \(E\) it consists of
+\[
+                  \begin{bmatrix} a&z\\ \bar z&a\end{bmatrix},
+                     \qquad a\in\R,\quad z\in\C .
+\]
+
+This description up to congruence persists at nearby points.
+Indeed the tangent projection onto a \(q\)-plane remains
+invertible. The signature normalization and the choice of
+local bases can be made smoothly. In those bases the
+antilinear part remains nonzero and \(P\) has dimension
+one. Thus \eqref{eq:cost} and \eqref{eq:blocks} apply
+again, with \(b=1\). An invertible change of coordinates
+on Hermitian matrices by congruence changes the orthogonal
+complement by the inverse adjoint congruence. In particular
+\(\U_0(X)\) is three-dimensional and supported on a
+two-plane \(E(X)\subseteq R(X)^\perp\).
+The spaces \(\U_0(X)\) vary smoothly as kernels of
+constant rank. Extend a member of rank two smoothly to
+these kernels. Its range is \(E(X)\), so these planes
+also vary smoothly.
+
+Write \(\Phi:E\to E^\perp\) for the tangent map of \(E(X)\)
+in a given direction \([x,y]\). By differentiating
+\(E(X)\perp R(X)\) we obtain
+\[
+          \operatorname{proj}_{R}\Phi
+             =-\begin{bmatrix}x_1&y_1\\
+                              \bar y_1&\bar x_1\end{bmatrix}^{*},
+\]
+where subscript one means the first coordinate.
+These projections give four real directions, including an
+invertible map to \(R\).
+
+Use the decomposition \(E\oplus E^\perp\) for the following
+count inside \(\U\). We start with three dimensions on
+\(E\). For a smooth section of \(\U_0(X)\) with value
+\(C\) on \(E\), its derivative has zero \(E^\perp\)
+diagonal block and lower-left block \(\Phi C\).
+Taking \(C\) invertible supplies at least four further
+dimensions. Now fix a direction with \(\Phi\) injective.
+The \(E^\perp\) diagonal block of the second derivative is
+\(2\Phi C\Phi^*\), by the graph calculation
+\eqref{eq:projection}. As \(C\) varies through the
+three-dimensional space this gives three more independent
+directions. We have found \(3+4+3=10\) dimensions in
+\(\U\), a contradiction.
+\end{proof}
+
+\subsection{Real structures and skew matrices}
+
+It remains to treat \(q=b=1\) and \(q=b=2\).
+Here \(B=I_q\) and the support has dimension \(2q+2\).
+
+\begin{lemma}\label{lem:skew}
+In either case \(W\) is congruent on its support to
+\(i\so(2q+2,\R)\).
+\end{lemma}
+
+\begin{proof}
+Equip \(R=\C^2\) and \(R^\perp=\C^q\oplus\C^q\)
+with the conjugations that conjugate coordinates and
+interchange the two halves. The tangent matrices
+\[
+                 Z=\begin{bmatrix}x&y\\\bar y&\bar x\end{bmatrix}
+\]
+intertwine these conjugations, and \(G\) changes sign
+under the first one. Choose orthonormal real bases for
+these real structures. In the new bases the \(Z\) are
+all real \(2q\times2\) matrices by dimension, and \(G\)
+is a nonzero imaginary skew matrix. The span of \(ZGZ^*\)
+is \(i\so(2q,\R)\). This is the whole compression \(W_L\)
+by \eqref{eq:blocks}.
+
+The first derivatives in \eqref{eq:section} have arbitrary
+purely imaginary lower-left blocks. Together with \(H(0)\)
+they span the kernel of compression onto \(R^\perp\).
+Thus for a member of \(W\) with bottom block \(iP\),
+\(P\in\so(2q,\R)\), the lower-left block has the form
+\(iZ+T(P)\), with \(Z\) real and \(T\) a fixed real-linear
+map into real matrices.
+
+If \(\rank P=2\), the columns of \(T(P)\) belong to
+\(\im P\). To see this, choose a tangent matrix \(Z\)
+with \(ZGZ^*=iP\), possible for every real skew matrix
+of rank two by its real canonical form. On the associated
+curve the bottom block is \(iP(t)\), with
+\(P(t)/t^2\to P\). It has rank two for all small
+\(t\ne0\), since the full matrix has rank two.
+The lower-left block then has its columns in the range
+of \(P(t)\) over \(\C\), as follows by projecting the
+range of the full matrix. Taking real parts gives the
+same inclusion for \(T(P(t))\) over \(\R\). Divide by
+\(t^2\) and use continuity of the ranges at fixed rank.
+
+Any real-linear map on skew matrices which sends each
+rank two \(P\) to a vector in \(\im P\) has the form
+\(P\mapsto Pc\) for a fixed vector \(c\).
+Indeed for \(P_{ij}=e_i e_j^{\mathsf T}-e_j e_i^{\mathsf T}\)
+the image is supported on \(i,j\). Testing
+\(P_{ij}+P_{il}\) shows that the coefficient at \(j\)
+for \(P_{ij}\) depends only on \(i\). Antisymmetry
+determines the other coefficient. In order two the
+assertion follows directly from invertibility of \(P_{12}\).
+
+Apply this to each column, giving \(T(P)=PC\).
+A shear congruence by
+\(\left[\begin{smallmatrix}I&S\\0&I\end{smallmatrix}\right]\)
+with \(S^*=iC\) adds \(iP S^*=-PC\) to the lower-left
+block. It leaves this block unchanged on every member with
+zero bottom block. All cross blocks are now imaginary.
+For the rank two members of the family whose bottom block
+has rank two, take an invertible principal two-by-two
+submatrix of that block. The vanishing Schur complement
+expresses the top block as the product of its cross
+blocks with the inverse of this principal submatrix
+between them. Hence it too is imaginary and skew.
+Such family members span \(W\), by the open-set argument
+following \eqref{eq:blocks}. Finally
+\(\dim W=q^2+6q-1=\binom{2q+2}{2}\) for \(q=1,2\).
+This proves the asserted congruence.
+\end{proof}
+
+\subsection{Unitary equivalence and sharpness}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The preceding results leave only the passage from
+congruence to unitary equivalence and the converse examples.
+Put \(h=2q+2\) in the exceptional cases. By
+Lemma~\ref{lem:skew}, the original space is
+\(W=C(i\so(h,\R))C^*\) with \(C\) of full column rank.
+Tracelessness says that \(C^*C\) is orthogonal to every
+imaginary skew matrix, so it is real symmetric. Its
+positive square root is real and acts on the whole skew
+space by invertible congruence. Polar decomposition of
+\(C\) gives the desired unitary description.
+
+Conversely, the real and imaginary parts of any \(q\)
+vectors projected onto the first \(2q+2\) coordinates
+span at most \(2q\) real dimensions. A nonzero skew
+matrix on the remaining real two-plane kills them.
+Thus the padded imaginary skew space has
+\(\operatorname{Ann}_q\) and the stated deficit.
+Its members supported on a \((q+2)\)-plane are supported
+also on its conjugate and on the original coordinate
+support. Their dimension is at most \(\binom{q+2}{2}\),
+less than \(q^2+4q+1\). This excludes the first alternative.
+
+For sharpness at the next dimension use Sadhu's example
+\cite[Proposition 3.3]{Sadhu} with clique size three.
+On \(q+3\) coordinates, \(q\ge2\), put
+\[
+              \V_0=M_2(\C)\oplus M_2(\C)\oplus\C I_{q-1}.
+\]
+On any three-plane the first two summands are supported
+on two subspaces of dimension at most two. Enlarging
+them to two-planes, the corresponding full matrix spaces
+intersect in at least one dimension. Their sum has
+dimension at most seven. The last summand adds at most
+one, so no three-clique occurs. On every hyperplane at
+least one of the two coordinate two-planes projects
+injectively, giving compression dimension at least four.
+
+For \(n\ge q+3\) take all matrices whose compression to
+this corner belongs to \(\V_0\). Any \((n-q)\)-plane
+meets the corner in dimension at least three, so this
+excludes the required clique. The deficit is
+\[
+          (q+3)^2-9-(q^2+4q+1)=2q-1 .
+\]
+If a \((q+2)\)-plane supported \(q^2+4q+1\) independent
+equations, it would have to lie in the corner since all
+equations are supported there and \((q+1)^2<q^2+4q+1\).
+The hyperplane observation rules this out.
+\end{proof}
+
+\section{A rank obstruction from a Gaussian commutator}
+
+We turn to the higher minimum rank problem. If \(W\)
+nearly attains the dimension in \eqref{eq:count},
+Lemma~\ref{lem:fixed} produces many equations on a
+\((q+r)\)-plane. A lower bound on rank requires the
+orthogonal complement of these equations to compress
+onto all matrices on \emph{every} \((r-1)\)-plane.
+The following estimate excludes this possibility.
+
+\begin{proposition}\label{prop:chern}
+Let \(t\ge2\) and \(N\ge t+3\). Suppose that a real
+subspace \(\U\subseteq\Herm(\C^N)\) compresses onto
+\(\Herm(E)\) for every complex \(t\)-plane \(E\).
+Let \(a\) be the largest even integer at most \(N-t\).
+Then
+\[
+     \dim_{\R}\U\ \ge\
+      \begin{cases}
+          t^2+at & \text{if }N-t\text{ is even},\\
+          t^2+at+2 & \text{if }N-t\text{ is odd}.
+      \end{cases}
+\]
+In particular \(\dim_{\R}\U\ge t^2+2t+2\).
+\end{proposition}
+
+\begin{proof}
+Over the complex Grassmannian \(\Gr(t,N)\), let
+\(\gamma\) be the tautological complex bundle. Compression
+and complexification give a surjection of complex vector
+bundles
+\[
+          \underline{\U\otimes_{\R}\C}\longrightarrow\End(\gamma).
+\]
+Indeed the Hermitian matrices on a fiber span all its
+endomorphisms over \(\C\). Let \(\mathcal B\) be its
+kernel. Since the bundle on the left is trivial,
+\[
+        \rank\mathcal B=\dim_{\R}\U-t^2,\qquad
+        c(\mathcal B)=c(\End\gamma)^{-1}.
+\]
+For Chern roots \(x_1,\ldots,x_t\) of \(\gamma^*\), the
+latter total class is represented by the series
+\begin{equation}\label{eq:series}
+                \prod_{i,j=1}^t(1-x_i+x_j)^{-1}.
+\end{equation}
+We work in rational cohomology. By the Schubert basis
+and Giambelli formula \cite{Fulton}, the Schur polynomials
+\(s_\lambda(x)\) with at most \(t\) parts and
+\(\lambda_1\le N-t\) give a basis. Those with
+\(\lambda_1>N-t\) vanish. A nonzero coefficient in
+\eqref{eq:series} for a partition inside this rectangle
+therefore implies \(\rank\mathcal B\ge|\lambda|\).
+
+We compute two such coefficients without cancellation.
+Let \(M\) be a \(t\times t\) matrix of independent
+complex standard Gaussians, each with density
+\(\pi^{-1}\exp(-|z|^2)\), and put
+\[
+                Y=MM^*-M^*M,\qquad X=\operatorname{diag}(x_i).
+\]
+For real \(x_i\) sufficiently small, independence and
+the exponential law of \(|M_{ij}|^2\) give
+\begin{equation}\label{eq:gaussian}
+         \E\exp(\tr(XY))
+          =\E\exp\left(\sum_{i,j}(x_i-x_j)|M_{ij}|^2\right)
+          =\prod_{i,j}(1-x_i+x_j)^{-1}.
+\end{equation}
+The law of \(Y\) is invariant under unitary conjugation.
+For \(d=|\lambda|\), the coefficient of \(s_\lambda(X)\)
+in the degree \(d\) term of \eqref{eq:gaussian} is
+\begin{equation}\label{eq:coefficient}
+               \frac{f^\lambda}{d!\,s_\lambda(I_t)}
+                        \E s_\lambda(Y),
+\end{equation}
+where \(f^\lambda>0\) is the dimension of the corresponding
+irreducible symmetric group representation.
+Indeed Schur--Weyl duality \cite{FH} decomposes
+\((\tr Z)^d\), the trace on the tensor power, as
+\(\sum_{\lambda\vdash d} f^\lambda s_\lambda(Z)\)
+over partitions of length at most \(t\). Apply this to
+\(Z=XUYU^*\) and average over a Haar unitary \(U\).
+In the Schur representation the average of the conjugates
+of the operator representing \(Y\) is scalar, with value
+\(s_\lambda(Y)/s_\lambda(I_t)\) by Schur's lemma. This
+gives \eqref{eq:coefficient} after taking expectation.
+
+For even \(N-t\) take \(\lambda=(a^t)\). Then
+\(s_\lambda(Y)=\det(Y)^a\) has strictly positive expectation.
+In fact \(Y\) is invertible on an open set of positive
+probability, as seen by taking \(M\) to be the upper
+shift with entries \(\sqrt1,\ldots,\sqrt{t-1}\) on the
+superdiagonal. Its commutator has diagonal
+\(1,\ldots,1,-(t-1)\).
+For odd \(N-t\) take
+\(\lambda=(a+1,a+1,a^{t-2})\).
+Since \(\tr Y=0\),
+\[
+        s_\lambda(Y)=\det(Y)^a e_2(Y)
+                   =-\tfrac12\det(Y)^a\tr(Y^2),
+\]
+where \(e_2\) is the second elementary symmetric polynomial
+in the eigenvalues. Now the expectation is strictly
+negative. Both partitions fit in the required rectangle.
+The rank bound follows from their degrees.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}]
+Suppose that
+\(\dim W<q^2+2qr+1+2q-2\).
+The rank furnished by Lemma~\ref{lem:section} must be
+\(r\), by the minimum rank assumption and \eqref{eq:count}.
+Lemma~\ref{lem:fixed} produces a \((q+r)\)-plane \(Q\)
+supporting a subspace \(W'\subseteq W\) of dimension
+at least \(q^2+2qr+1\). Its orthogonal complement inside
+\(\Herm(Q)\) has dimension at most \(r^2-1\).
+This complement compresses onto the Hermitian matrices
+on every \((r-1)\)-plane in \(Q\), since any failure
+would give a nonzero member of \(W'\) supported on that
+plane. Apply Proposition~\ref{prop:chern} with \(t=r-1\)
+and \(N=q+r\). The required dimension is at least
+\((r-1)^2+2(r-1)+2=r^2+1\), a contradiction.
+\end{proof}
+
+\section{Annihilation bounds over other fields}\label{sec:fields}
+
+The local calculation in Section~\ref{sec:local} also
+works algebraically. For a quadratic extension \(L/F\)
+with its nontrivial involution, take a space of Hermitian
+matrices to be an \(F\)-linear subspace, and test
+annihilation on \(L\)-linear \(q\)-planes.
+For symmetric matrices take \(L=F\) with trivial involution.
+
+Assume \(L/F\) is separable in the quadratic case.
+In the symmetric case assume \(\operatorname{char}F\ne2\).
+
+\begin{proposition}\label{prop:fields}
+Suppose every \(q\)-plane is annihilated by some nonzero
+member of \(W\), and every nonzero member has rank at least
+\(r\). Write \(c=[L:F]\) and put
+\[
+ B=\begin{cases}
+       q^2+2qr+1 & \text{for Hermitian matrices over }L/F,\\
+       q(q+1)/2+qr+1 & \text{for symmetric matrices over }F .
+    \end{cases}
+\]
+If \(F\) is infinite or \(|F|\ge\min\{B,cn+1\}\), then
+\(\dim_F W\ge B\).
+\end{proposition}
+
+\begin{proof}
+Suppose \(d=\dim_F W<B\).
+Let \(U\) be a generic \(n\times q\) matrix over \(L\),
+using \(c\) independent variables over \(F\) in each entry
+in a fixed \(F\)-basis of \(L\). Let \({\bf u}\) denote
+all the variables. Express \(HU=0\) as \(cnq\) linear
+equations in the \(d\) coordinates of \(H\in W\).
+Each minor of the coefficient matrix has degree at most
+\(\min\{d,cn\}\) in each variable, since a variable only
+occurs in the \(cn\) equations from its column of \(U\).
+Every nonzero minor is therefore nonzero somewhere over
+\(F\), by univariate interpolation in succession.
+
+At every specialization over \(F\) a nonzero solution exists,
+because the columns lie in a \(q\)-plane even when dependent.
+The generic coefficient rank is thus less than \(d\).
+Using a maximal nonzero pivot minor, fix one free coordinate
+at one and the others at zero. This gives a nonzero rational
+solution \(H(U)\) regular at some specialization over \(F\).
+Its generic matrix rank \(\rho\) is at least \(r\) by the
+minimum rank hypothesis at that specialization.
+
+Work now over \(F({\bf u})\) and \(L({\bf u})\), so the
+generic \(U\) is our base point and its columns are
+independent. Choose coordinates by congruence placing
+the columns of \(U\) at the coordinate basis vectors of
+a \(q\)-space of the kernel and the nondegenerate part of the form in the first
+\(\rho\) coordinates. For the moving planes given by
+\(v\mapsto(-X^*v,v,0)\), the same
+identity as \eqref{eq:section} holds with rational entries.
+To see this, insert the moving columns, returned to the
+original coordinates, into the rational formula for
+\(H(U)\). Its denominators are nonzero at the base point,
+and the vanishing of all minors of size \(\rho+1\) is a
+rational identity before substitution. Thus the rank stays
+\(\rho\) near the origin. The first principal block remains
+invertible, the Schur complement vanishes, and annihilation
+forces the middle graph coordinate \(X\).
+
+Use the coefficients of degrees one and two upon
+substitution \(X\mapsto tX\) in formal power series at zero.
+These coefficients belong to the scalar extension of \(W\),
+in the chosen coordinates, by linearity. Its dimension is \(d\).
+The degree one coefficients yield
+\([L:F]q\rho\) independent directions besides the
+constant value, all with zero compression to the last
+\(n-\rho\) coordinates. On the middle \(q\) coordinates
+the degree two coefficients are \(XG X^*\). Since
+\(G\) is nonsingular and Hermitian, some vector
+\(w\) has \(w^*Gw\ne0\) by polarization. In the quadratic
+case one uses the nondegenerate trace pairing of the
+separable extension. Taking
+\(X=xw^*\) gives the span of the rank one forms
+\(xx^*\), which is the entire Hermitian or symmetric
+space over \(F({\bf u})\) by testing one and two coordinates.
+The dimension of the scalar extension over \(F({\bf u})\)
+is the original dimension over \(F\), so both inequalities follow.
+\end{proof}
+
+For example, over \(\R\) let \(V\) be a space of real
+symmetric matrices containing the identity, and let a
+clique require all symmetric compressions on the plane.
+Its trace orthogonal complement contains no nonzero rank
+one matrix. The maximum dimension without a real
+\((n-q)\)-clique is consequently
+\[
+                 \binom{n+1}{2}-\binom{q+1}{2}-2q-1 .
+\]
+Indeed taking all matrices whose compression on a fixed
+\((q+2)\)-plane belongs to a two-dimensional symmetric
+space containing the identity attains the bound.
+On a real two-plane the full symmetric space has
+dimension three.
+
+We finish with the version without symmetry from
+\cite[Question 5]{Sah}. The following proof is a direct
+count of the annihilated planes.
+
+\begin{proposition}\label{prop:any}
+Over any field \(F\), suppose that every \(q\)-plane
+in \(F^n\) is annihilated by a nonzero member of a
+subspace \(W\subseteq M_{m,n}(F)\) whose nonzero
+members have rank at least \(r\). Then
+\(\dim_F W\ge qr+1\).
+\end{proposition}
+
+\begin{proof}
+For infinite \(F\) use a local rational section as in
+Proposition~\ref{prop:fields}, now without symmetry.
+Let \(H\) be its value at a plane \(K\), and choose a
+complement \(R\) of \(\ker H\). For each \(X:K\to R\)
+move \(K\) to the graph of \(tX\). The first coefficient
+of the section, restricted to \(K\), is \(-HX\).
+These restrictions span \(q\rank H\) dimensions, and
+\(H\) itself vanishes on \(K\).
+
+\Needspace{9\baselineskip}
+For a finite field of order \(u\), write \(\qbinom{a}{q}\)
+for the number of \(q\)-planes in \(F^a\). Necessarily
+\(n-r\ge q\). A line of matrices in \(W\) accounts for
+at most \(\qbinom{n-r}{q}\) such planes in \(F^n\).
+Writing \(d=\dim_F W\), we get
+\[
+  \frac{u^d-1}{u-1}\ge
+   \frac{\qbinom{n}{q}}{\qbinom{n-r}{q}}
+     =\prod_{j=0}^{q-1}\frac{u^{n-j}-1}{u^{n-r-j}-1}
+     >u^{qr}
+\]
+for \(q,r\ge1\). This forces \(d\ge qr+1\).
+The bound is immediate for \(q=0\) or \(r=0\).
+\end{proof}
+
+The accompanying program checks the dimensions of the two
+exceptional families and the mixed blocks in \eqref{eq:cost}
+for \(q\le10\). For \(2\le t\le6\) it also computes the
+Schur coefficients used in Proposition~\ref{prop:chern}
+for \(a=2\), directly from the alternant formula and
+\eqref{eq:series}. These finite checks are independent of
+the proofs.
+
+\Needspace{9\baselineskip}
+\section*{Acknowledgment}
+I asked Astra, an AI assistant from OpenAI, to seek
+prominent open problems and to test methods across
+different areas. In studying the structure of matrix
+spaces Astra identified Sahmoud's questions on equality
+and stability. A literature check located Sadhu's
+earlier treatment of quantum Ramsey numbers and
+directed this paper toward the structure of near-extremal
+systems. Astra developed and checked the proofs, including
+the Gaussian commutator calculation, and drafted the manuscript.
+
+\Needspace{10\baselineskip}
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{Fulton}
+W. Fulton,
+\emph{Young Tableaux: With Applications to Representation
+Theory and Geometry}, London Mathematical Society Student
+Texts, vol.~35, Cambridge University Press, Cambridge, 1997.
+
+\bibitem{FH}
+W. Fulton and J. Harris,
+\emph{Representation Theory: A First Course},
+Graduate Texts in Mathematics, vol.~129, Springer,
+New York, 1991.
+
+\bibitem{Sadhu}
+A. Sadhu,
+Quantum Ramsey numbers and the quantum Turán problem,
+preprint, 24 December 2026.
+\href{https://github.com/Alphoenixx/preprints/blob/6086888b0775eac0edbdbec0e8602ade0b366464/preprints/Quantum-Ramsey-Numbers-and-the-Quantum-Turan-Problem-December-24-2026/paper.pdf}{GitHub manuscript}, Proposition~3.3.
+
+\bibitem{Sah}
+A. Sahmoud,
+Upper quantum Turán numbers, preprint, 18 December 2026.
+\href{https://arxiv.org/abs/2612.30075v1}{arXiv:2612.30075v1}.
+
+\bibitem{Weaver}
+N. Weaver,
+The “quantum” Turán problem for operator systems,
+\emph{Pacific J. Math.} \textbf{301} (2019), 335--349.
+\href{https://arxiv.org/abs/1802.07394}{arXiv:1802.07394}.
+
+\end{thebibliography}
+\end{document}
+
